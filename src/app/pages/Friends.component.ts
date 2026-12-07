@@ -15,9 +15,6 @@ import { shuffle } from "../games/games.util";
             @for(friend of friends; track friend.portrait){
                 <friend-frame [friend]="friend"></friend-frame>
             }
-            @for(friend of friends; track friend.portrait){
-                <friend-frame [friend]="friend"></friend-frame>
-            }
 
         </div>
     `,
@@ -28,11 +25,11 @@ import { shuffle } from "../games/games.util";
     styleUrl: `page.css`,
     styles: `
     :host{
-        background-color: var(--braquenwinkle); 
+        background-color: var(--theme-primary); 
     }
     #header{
         text-align: center;
-        color: var(--braqblack)
+        color: var(--theme-dark)
     }
     #gallery{
         justify-content: space-evenly;

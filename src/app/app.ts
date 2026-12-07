@@ -1,7 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AppNavBarComponent } from "./nav-bar/app-tool-bar.component";
 import { BannerComponent } from './components/banner.component';
+import { ColorThemeService } from './services/colortheme.service';
 
 @Component({
   selector: 'app-root',
@@ -11,4 +12,6 @@ import { BannerComponent } from './components/banner.component';
 })
 export class App {
   protected readonly title = signal('braquen');
+
+  rr = inject(ColorThemeService)
 }

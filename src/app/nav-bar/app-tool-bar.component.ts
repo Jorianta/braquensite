@@ -32,8 +32,8 @@ import { Me } from "../util/friends";
 
         border-width: 1px 0px;
         border-style: solid;
-        background-color: var(--braqblack);
-        border-color: var(--braqwhite);
+        background-color: var(--theme-dark);
+        border-color: var(--theme-highlight);
     }
     .nav {
         display: flex;
@@ -45,7 +45,7 @@ import { Me } from "../util/friends";
             padding: 6px;
         }
         div:hover{
-            color: var(--braquenwinkle)
+            color: var(--theme-primary)
         }
     }
     

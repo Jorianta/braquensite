@@ -12,6 +12,6 @@ logo-box {
 
 #wrapper{
     width: 100vw;
-    background-color: var(--braqblack);
+    background-color: var(--theme-dark);
     display: flex;
 }

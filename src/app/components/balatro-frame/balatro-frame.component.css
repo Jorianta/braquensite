@@ -32,10 +32,10 @@
 }
 
 /* :host:not(:hover){
-    filter: drop-shadow(5px 5px 0px var(--braqblack))
+    filter: drop-shadow(5px 5px 0px var(--theme-dark))
 }
 :host:hover{
-    filter: drop-shadow(7px 7px 0px var(--braqblack))
+    filter: drop-shadow(7px 7px 0px var(--theme-dark))
 } */
 
 @keyframes rotate {

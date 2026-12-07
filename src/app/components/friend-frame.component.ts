@@ -29,7 +29,7 @@ import { Friend } from "../util/util";
     `,
     styles:`
     :host {
-        color: var(--braqblack);
+        color: var(--theme-dark);
         text-align: center;
         display: flex;
         flex-direction: column;

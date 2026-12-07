@@ -42,19 +42,19 @@ body {
   font-family: "Jersey 10", "Comic Sans";
   font-size: 18px;
 
-  --braqwhite: #f0f0f0;
-  --braquenwinkle: #8f9bf6;
-  --braqred: #ab4646;
-  --braqblack: #161616;
-  background-color: var(--braqblack);
+  --theme-highlight: #f0f0f0;
+  --theme-primary: #8f9bf6;
+  --theme-secondary: #ab4646;
+  --theme-dark: #161616;
+  background-color: var(--theme-dark);
 }
 /* You can add global styles to this file, and also import other style files */
 
 :link {
-  color: var(--braquenwinkle);
+  color: var(--theme-primary);
 }
 :visited {
-  color: var(--braqred);
+  color: var(--theme-secondary);
 }
 
 img {

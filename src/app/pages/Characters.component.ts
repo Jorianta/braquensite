@@ -23,11 +23,11 @@ import { DancingLettersComponent } from "../components/dancing-letters/dancing-l
     styleUrl: `page.css`,
     styles: `
     :host{
-        background-color: var(--braquenwinkle); 
+        background-color: var(--theme-primary); 
     }
     #header{
         text-align: center;
-        color: var(--braqblack)
+        color: var(--theme-dark)
     }
     #gallery{
         justify-content: space-evenly;

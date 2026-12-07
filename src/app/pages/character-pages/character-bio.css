@@ -2,6 +2,6 @@
     display: contents;
 }
 h3{
-    color: var(--braquenwinkle);
+    color: var(--theme-primary);
     margin: 0px;
 }

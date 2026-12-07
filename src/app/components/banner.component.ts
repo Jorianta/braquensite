@@ -16,7 +16,7 @@ import { BalatroFrameComponent } from "./balatro-frame/balatro-frame.component";
         width: fit-content;
         display: flex;
         justify-content: center;
-        background-color: var(--braquenwinkle);
+        background-color: var(--theme-primary);
     }
     
     
