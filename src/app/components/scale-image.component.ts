@@ -23,7 +23,7 @@ export class ScaleImage implements AfterViewInit {
 
     scale = input<number, number | string>(1, {transform: numberAttribute})
 
-    src = input.required<string>()
+    src = input.required<string | null>()
     src$ = toObservable(this.src);
 
     constructor(){

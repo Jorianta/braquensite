@@ -1,6 +1,6 @@
 import { joinBits } from "../util";
 import { crc32 } from "./crc32";
-import { encodePalette, parsePLTE } from "./png";
+import { encodePalette, IHDR, parseIHDR, parsePLTE } from "./png";
 import { chunkCode, chunkCodeReadable } from "./pngUtil";
 
 export class PNGChunk{
@@ -35,16 +35,24 @@ export class PNGChunk{
     
     constructor(type: string | number, data: Uint8Array){
         if(typeof type === 'string') type = chunkCode(type)
+        const dataIssue = this.insanityCheck(data)
+        if(dataIssue){
+            throw TypeError("Data failed "+type+" Chunk sanity test: "+dataIssue)
+        }
         this._type = type;
         this._data = data;
-    }   
+    }  
+    protected insanityCheck(data: Uint8Array): boolean | string{
+        return false
+    }
+
     toRaw(){
         const buffer = new Uint8Array(this.length + 12)
         const out = new DataView(buffer.buffer, 0, this.length + 12)
         out.setUint32(0, this.length)
         out.setUint32(4, this.type)
         buffer.set(this.data, 8)
-        out.setFloat32(this.crc, this.length + 8)
+        out.setUint32(this.length + 8, this.crc)
 
         return buffer
     }
@@ -53,21 +61,66 @@ export class PNGChunk{
         return this._crc
     }
     static fromRaw(data: Uint8Array){
-        const view = new DataView(data.buffer)
+        const view = new DataView(data.buffer, 0, data.byteLength)
         const type = view.getUint32(4);
+
+        const contents = data.slice(8, data.byteLength- 4)
+
+        // console.log(data.byteLength)
 
         const code = chunkCodeReadable(type);
         switch(code){
+            case 'IHDR':
+                return new IHDRChunk(contents)
             case "PLTE":
-                return new PLTEChunk(type, data.slice(8, data.length - 4));
+                return new PLTEChunk(contents);
+            case "tRNS":
+                return new tRNSChunk(contents);
 
             default:
-                return new PNGChunk(type, data.slice(8, data.length - 4))
+                return new PNGChunk(type, contents)
         }
     }
 }
+
+export class IHDRChunk extends PNGChunk{
+
+    private _ihdr?: IHDR
+    get ihdr(){
+        if(this._ihdr) return this._ihdr
+        try{
+             this._ihdr = parseIHDR(this.data)
+        }
+        catch{
+            this._ihdr = undefined
+        }
+        return this._ihdr
+    }
+
+    constructor(data: Uint8Array){
+        super("IHDR", data)
+    }
+
+    override insanityCheck(data: Uint8Array): boolean | string{
+        try{
+            parseIHDR(data)
+        } catch(error: any){
+            return error.message || "An error occured"
+        }
+        return false;
+    }
+}
 export class PLTEChunk extends PNGChunk{
+
     private _palette?: string[]
+
+    constructor(data: Uint8Array){
+        super("PLTE", data)
+    }
+    override insanityCheck(data: Uint8Array): boolean | string {
+        if(( data.length % 3) != 0) return 'PLTE chunk length must be a multiple of 3';
+        return false
+    }
 
     get palette(){
         if(this._palette) return this._palette
@@ -86,4 +139,15 @@ export class PLTEChunk extends PNGChunk{
         this.palette[idx] = color;
         this.data = encodePalette(this.palette)
     }
+}
+export class tRNSChunk extends PNGChunk{
+    
+    constructor(data: Uint8Array){
+        super("tRNS", data)
+    }
+    override insanityCheck(data: Uint8Array): boolean | string {
+        
+        return false
+    }
+
 }

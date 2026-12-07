@@ -6,7 +6,7 @@ export const IEND = chunkCode('IEND')
 export function chunkCode(code: string){
     let sum = 0;
     for(let i = 0 ; i < 4 ; i++){
-        sum += (code.charCodeAt(i) << (8*i))
+        sum += (code.charCodeAt(3-i) << (8*i))
     }
     // console.log(swap32(sum))
     return sum
@@ -15,7 +15,7 @@ export function chunkCodeReadable(code: number){
     let str = ''
     // console.log('code: ', code)
     for(let i = 0 ; i < 4 ; i++){
-        str += String.fromCharCode(code & 255)
+        str = String.fromCharCode(code & 255) + str
         code >>= 8
     }
 

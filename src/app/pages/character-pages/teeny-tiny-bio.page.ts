@@ -5,7 +5,7 @@ import { RouterLink } from "@angular/router";
 @Component({
     selector: "teeny-tiny-bio",
     template: `
-        <character-bio>
+        <character-bio theme='primates-at-work'>
             <span name>Teeny and Tiny</span>
             <div bio>
                 After escaping the <a [routerLink]="'../Darryl'">Durge</a> Family Circus, these two primates established their law firm. They specialize in animal abuse suits, litigating on the behalf of the animal of course. They first gained notoriety in the case <a [routerLink]="'../Braq'">Braq</a> v. Durge Entertainment LLC.

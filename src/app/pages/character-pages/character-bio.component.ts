@@ -1,10 +1,8 @@
 import { AsyncPipe } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
 import { Component, effect, inject, input } from "@angular/core";
-import { toObservable } from "@angular/core/rxjs-interop";
-import { Routes } from "@angular/router";
-import { catchError, map, Observable, of, startWith, switchMap, tap } from "rxjs";
-import { BalatroFrameComponent } from "../../components/balatro-frame/balatro-frame.component";
+import { AfterViewInit } from "@angular/core";
+import { ColorThemeService } from "../../services/colortheme.service";
 
 @Component({
     selector: "character-bio",
@@ -51,8 +49,13 @@ import { BalatroFrameComponent } from "../../components/balatro-frame/balatro-fr
     `,
     standalone: true
 })
-export class CharacterBioPage{
-    
+export class CharacterBioPage implements AfterViewInit{
+    private themeService = inject(ColorThemeService)
+    theme = input('bicycle');
+
+    ngAfterViewInit(){
+        this.themeService.set_theme(this.theme())
+    }
 }
 
 export interface CharacterInfo {

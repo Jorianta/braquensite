@@ -8,10 +8,12 @@ import { ColorThemeService } from './services/colortheme.service';
   selector: 'app-root',
   imports: [RouterOutlet, AppNavBarComponent, BannerComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
+
 })
 export class App {
   protected readonly title = signal('braquen');
 
   rr = inject(ColorThemeService)
+
 }

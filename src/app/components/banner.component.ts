@@ -1,13 +1,16 @@
 import { Component } from "@angular/core";
 import { BalatroFrameComponent } from "./balatro-frame/balatro-frame.component";
+import { PNGThemePalettePipe } from "../pipes/png-theme-palette.pipe";
+import { AsyncPipe } from "@angular/common";
+import { ScaleImage } from "./scale-image.component";
 
 
 @Component({
     selector: "logo-box",
     template:`
     <balatro-frame>
-        <img id="logo" src="/logo.png">
-        <img shadow src="/logo.png">
+        <scale-image id="logo" [src]="('/logo.png' | PNGThemePalette | async) ?? '/logo.png'" [scale]="3"></scale-image>
+        <scale-image draggable="false" shadow src="/logo.png" [scale]="3"></scale-image>
     </balatro-frame>
     `,
     styles: `
@@ -22,8 +25,8 @@ import { BalatroFrameComponent } from "./balatro-frame/balatro-frame.component";
     
     `,
     standalone: true,
-    imports: [BalatroFrameComponent]
+    imports: [BalatroFrameComponent, PNGThemePalettePipe, AsyncPipe, ScaleImage]
 })
 export class BannerComponent {
-
+    
 }

@@ -5,7 +5,7 @@ import { RouterLink } from "@angular/router";
 @Component({
     selector: "darryl-bio",
     template: `
-        <character-bio>
+        <character-bio theme="big-top">
             <span name>Ringmaster Darryl</span>
             <div bio>
                 Darryl Durge, the leader of the Durge family circus. He has little respect for <a [routerLink]="'../Braq'">worker's</a> rights, <a [routerLink]="'../Braq_Bird'">animal's</a> rights, and the rights of others in general.

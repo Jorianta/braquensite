@@ -31,18 +31,25 @@ export function encodePalette(palette: string[])
 }
 export function parseIHDR(data: Uint8Array){
     if(data.length != 13) throw TypeError('Bad IHDR chunk')
-    const width = joinBits(8, ...data.slice(0,4))
-    const height = joinBits(8, ...data.slice(4,8))
+    const view = new DataView(data.buffer, 0, data.byteLength)
+
+    const width = view.getInt32(0)
+    const height = view.getInt32(4)
     const [depth, colorType, compression, filter, interlace] = data.slice(8, 13)
-    return {
-        width: swap32(width),
-        height: swap32(height),
+    const out = {
+        width: width,
+        height: height,
         depth: depth,
         colorType: colorType,
         compression: compression,
         filter: filter,
         interlace: interlace
     }
+
+    if(isIHDR(out)){
+        return out
+    }
+    throw TypeError('Bad IHDR chunk')
 }
 
 export async function getChunk<R>(png: Blob, code: string | number, parser: (data: Uint8Array) => R): Promise<R | undefined> {
@@ -126,28 +133,27 @@ async function _is_png(reader: ReadableStreamBYOBReader){
     return out;
 }
 
-export function IHDRisColorType<P extends PNGColorType>(object: any, colorType: P): object is IHDR<P>{
+export function isIHDR(object: any): object is IHDR{
     const type = object.colorType
     const depth = object.depth
     if(!(typeof object.width == 'number'
         && typeof object.height == 'number'
         && typeof depth == 'number'
-        && typeof type == 'number' && type === colorType
+        && typeof type == 'number'
         && object.compression === 0
         && typeof object.filter == 'number'
         && typeof object.interlace == 'number')
     ) {
-        console.log('a')
         return false;
     }
 
     return PNGColorTypeAllowedDepth[type as PNGColorType].includes(depth);
 }
 
-export interface IHDR<T extends PNGColorType>{
+export interface IHDR{
     width: number
     height: number
-    depth: PNGColorDepth<T>
+    depth: 1 | 2 | 4 | 8 | 16
     colorType: PNGColorType
     compression: number
     filter: number

@@ -28,6 +28,12 @@ export const appConfig: ApplicationConfig = {
           primary: '#b19c49',
           secondary: '#763323',
           dark: '#30070f'
+        },
+        'big-top': {
+          highlight:'#f6f6f6',
+          primary: '#edcb63',
+          secondary: '#ab4646',
+          dark: '#2c0606'
         }
       }
     }
