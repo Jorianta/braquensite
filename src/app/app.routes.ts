@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { HomePage } from './pages/Home.component';
 import { GalleryPage } from './pages/Gallery.component';
 import { GamesPage } from './pages/Games.component';
-import { CharactersPage } from './pages/Characters.component';
+import { CharactersGallery, CharactersPage } from './pages/Characters.component';
 import { BraqBioPage } from './pages/character-pages/braq-bio.page';
 import { BraqBirdBioPage } from './pages/character-pages/braq-bird-bio.page';
 import { TeenyTinyBioPage } from './pages/character-pages/teeny-tiny-bio.page';
@@ -27,30 +27,37 @@ export const routes: Routes = [
     {
         path: 'Characters',
         component: CharactersPage,
+        children: [
+            {
+                path: '',
+                component: CharactersGallery,
+            },
+            {
+                path: 'Braq',
+                loadComponent: () => BraqBioPage
+            },
+            {
+                path: 'Braq_Bird',
+                loadComponent: () => BraqBirdBioPage
+            },
+            {
+                path: 'Teeny_and_Tiny',
+                loadComponent: () => TeenyTinyBioPage
+            },
+            {
+                path: 'Darryl',
+                loadComponent: () => DarrylBioPage
+            },
+            {
+                path: 'Big_Bird',
+                loadComponent: () => BigBirdBioPage
+            },
+        ]
     },
     {
         path: 'Friends',
         component: FriendsPage,
     },
-    {
-        path: 'Characters/Braq',
-        loadComponent: () => BraqBioPage
-    },
-    {
-        path: 'Characters/Braq_Bird',
-        loadComponent: () => BraqBirdBioPage
-    },
-    {
-        path: 'Characters/Teeny_and_Tiny',
-        loadComponent: () => TeenyTinyBioPage
-    },
-    {
-        path: 'Characters/Darryl',
-        loadComponent: () => DarrylBioPage
-    },
-    {
-        path: 'Characters/Big_Bird',
-        loadComponent: () => BigBirdBioPage
-    },
+    
 
 ];

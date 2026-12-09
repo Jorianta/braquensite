@@ -12,6 +12,8 @@ import { RouterLink } from "@angular/router";
             </div>
             <img width='111' portrait src="/portraits/bird.png">
             <div factoid><h3>Favorite Food:</h3>Sunflower Seeds (Dill Pickle)</div>
+            <div factoid><h3>Favorite Food:</h3>Blueberries (Not Deseeded)</div>
+            <div factoid><h3>Favorite Food:</h3>Oats (Steel Cut)</div>
         </character-bio>
     `,
     styleUrl:'./character-bio.css',

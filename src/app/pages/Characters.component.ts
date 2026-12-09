@@ -1,8 +1,22 @@
 import { Component } from "@angular/core";
 import { CharacterFrameComponent } from "../components/character.frame.component";
-import { RouterLink } from "@angular/router";
+import { RouterLink, RouterOutlet } from "@angular/router";
 import { DancingLettersComponent } from "../components/dancing-letters/dancing-letters.component";
 
+
+@Component({
+    selector: 'character-page',
+    template: `
+        <router-outlet></router-outlet>
+    `,
+    imports: [
+    RouterOutlet
+],
+
+})
+export class CharactersPage {
+    
+}
 @Component({
     selector: 'character-gallery',
     template: `
@@ -41,7 +55,7 @@ import { DancingLettersComponent } from "../components/dancing-letters/dancing-l
     `
     
 })
-export class CharactersPage {
+export class CharactersGallery {
     
 }
 

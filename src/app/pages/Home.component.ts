@@ -46,6 +46,9 @@ import { AsyncPipe } from "@angular/common";
         If you are interested in pouring over tomes of <dancing-letters text='Braq Lore'></dancing-letters>, check out my <a [routerLink]="'Characters'">character</a> page to get the scoop on all of my characters.
         <br>
         <br>
+        If you would like to sample a world-famous Braq<sup>TM</sup> color palette for use in your artistic endeavours, check out <a [routerLink]="'Palettes'">palettes</a>!
+        <br>
+        <br>
         If you want to leave and go somewhere better than here, try my <a [routerLink]="'Friends'">friends</a> page for a gallery of other amazing artists with links to their websites and/or socials, or simply slide your eyes down slightly!
         <br>
 
