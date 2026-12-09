@@ -10,6 +10,7 @@ import { Me } from "../util/friends";
             <div routerLink="/">Home</div>
             <!-- <div routerLink="/Gallery">Gallery</div> -->
             <div routerLink="/Characters">Characters</div>
+            <div routerLink="/Palettes">Palettes</div>
             <div routerLink="/Friends">Friends</div>
         </div>
         <!-- <div routerLink="/Games">Games</div> -->
@@ -19,6 +20,7 @@ import { Me } from "../util/friends";
     `,
     styles: `
     :host{
+        z-index: 1;
         position: sticky;
 
         top:0px;

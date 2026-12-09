@@ -11,3 +11,11 @@
     flex-grow: 1;
     min-height: 30vh; 
 }
+.section-header{
+    text-align: center;
+}
+hr{
+    &.thin{
+        width: 20%;
+    }
+}

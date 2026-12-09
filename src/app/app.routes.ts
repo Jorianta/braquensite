@@ -9,16 +9,17 @@ import { TeenyTinyBioPage } from './pages/character-pages/teeny-tiny-bio.page';
 import { DarrylBioPage } from './pages/character-pages/darryl-bio.page';
 import { BigBirdBioPage } from './pages/character-pages/big-bird-bio.page';
 import { FriendsPage } from './pages/Friends.component';
+import { PalettesPage } from './pages/Palettes.component';
 
 export const routes: Routes = [
     {
         path: '',
         component: HomePage
     },
-    // {
-    //     path: 'Gallery',
-    //     component: GalleryPage
-    // },
+    {
+        path: 'Palettes',
+        component: PalettesPage
+    },
     {
         path: 'Games',
         component: GamesPage

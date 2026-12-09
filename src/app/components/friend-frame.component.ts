@@ -55,6 +55,9 @@ import { Friend } from "../util/util";
     }
     .title{
         height: 20px;
+        font-size: 0.75em;
+        text-wrap: wrap;
+        max-width: 170px;
     }
     .title:not(:empty)::before, .title:not(:empty)::after{
         content: '"';

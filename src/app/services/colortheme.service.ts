@@ -1,6 +1,7 @@
 import { inject, Injectable, InjectionToken } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { BehaviorSubject, Subject } from "rxjs";
+import { pickRandom } from "../util/util";
 
 @Injectable({providedIn: 'root'})
 export class ColorThemeService {
@@ -21,11 +22,14 @@ export class ColorThemeService {
         return this.THEMES[name]
     }
     set_theme(name: string){
+        if(!(name in this.THEMES)){
+            console.warn("No color theme ", name)
+        }
         this._set_theme(this.THEMES[name])
     }
     private _set_theme(theme: ColorTheme){
         (['highlight', 'primary', 'secondary', 'dark'] as (keyof ColorTheme)[]).forEach(v => {
-            console.log(v)
+            if(theme[v] == null) return;
             document.documentElement.style.setProperty(`--theme-${v}`, theme[v]);
             
         })
@@ -35,6 +39,11 @@ export class ColorThemeService {
     static themeAsArray(theme: ColorTheme){
         return [theme.dark, theme.secondary, theme.primary, theme.highlight]
     }
+
+    random_theme(){
+        const t = pickRandom(Object.values(this.THEMES))
+        this._set_theme(t)
+    }
 }
 
 export interface ColorTheme{
@@ -42,5 +51,7 @@ export interface ColorTheme{
     primary: string
     secondary: string
     dark: string
+
+    source?: string
 }
 export const COLOR_THEMES = new InjectionToken<{[key:string]:ColorTheme}>("Color themes")

@@ -26,10 +26,11 @@ import { shuffle } from "../games/games.util";
     styles: `
     :host{
         background-color: var(--theme-primary); 
+        color: var(--theme-dark)
     }
     #header{
         text-align: center;
-        color: var(--theme-dark)
+       
     }
     #gallery{
         justify-content: space-evenly;

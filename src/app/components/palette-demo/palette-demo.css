@@ -1,0 +1,79 @@
+:host{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-content: center;
+    
+    position: relative;
+}
+.rocket-wrapper{
+    width: 42px;
+    height:90px;
+
+    position: relative;
+
+    cursor: pointer;
+
+    .rocket-track{
+        position: absolute;
+        bottom: 0px;
+        left:0px;
+
+        pointer-events: none;
+        height: 120vh;
+
+        overflow-y: clip;
+        .rocket{
+            position: absolute;
+            bottom: 0px;
+            left:0px;
+            overflow: clip;
+            &.blastoff{
+                z-index: 1000;
+                animation: 0.5s blastOff;
+            }
+            &.primed{
+                transform-origin: bottom;
+                animation: 0.1s shake infinite;
+            }
+            &.returning{
+                animation: 0.2s slidein;
+            }
+        }
+    }    
+}
+.title-wrapper{
+    width: 160px;
+    text-align: center;
+}
+#title{
+    display: inline-block;
+}
+
+@keyframes shake {
+    0% {
+        rotate: 0deg;
+    }
+    25% {
+        rotate: -1deg;
+    }
+    75% {
+        rotate: 1deg;
+    }
+}
+@keyframes blastOff {
+    from {
+        bottom: 0%;
+    }
+    to {
+        bottom: 100%
+    }
+}
+@keyframes slidein {
+    from {
+        bottom: -100px;
+    }
+    to {
+        bottom: 0px;
+    }
+}

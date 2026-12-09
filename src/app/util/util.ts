@@ -1,4 +1,8 @@
 
+export function pickRandom<T>(arr: T[], rng: () => number = Math.random): T{
+    const i = Math.floor(arr.length*rng())
+    return arr[i]
+}
 
 export function insertSorted<T>(x: T, arr: T[], metric: (a: T, b:T) => number)
 {
@@ -69,4 +73,9 @@ export interface Friend{
     socials: Socials
     portrait?: string
     website?: string
+}
+export interface LinkButton{
+    imgSrc: string
+    link: string
+    title?: string
 }
