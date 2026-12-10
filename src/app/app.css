@@ -4,6 +4,7 @@
     width:100vw;
     height: 100vh;
     /* background: url(/tiledsuites.png) space; */
+    overflow-x: hidden;
 }
 
 logo-box {

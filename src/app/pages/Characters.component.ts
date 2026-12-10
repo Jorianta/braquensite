@@ -9,6 +9,11 @@ import { DancingLettersComponent } from "../components/dancing-letters/dancing-l
     template: `
         <router-outlet></router-outlet>
     `,
+    styles: `
+        :host{
+            display: contents;
+        }
+    `,
     imports: [
     RouterOutlet
 ],

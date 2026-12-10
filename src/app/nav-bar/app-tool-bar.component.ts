@@ -37,6 +37,16 @@ import { Me } from "../util/friends";
         background-color: var(--theme-dark);
         border-color: var(--theme-highlight);
     }
+    @media screen and (max-width: 768px){
+        :host{
+            padding: 0;
+            max-width: 100vw;
+            flex-wrap: wrap;
+            flex-direction: column;
+        }
+                
+    }
+    
     .nav {
         display: flex;
         flex-direction: row;

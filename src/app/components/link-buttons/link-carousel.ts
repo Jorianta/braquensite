@@ -6,7 +6,7 @@ import { LinkButtonComponent } from "./link-button";
 @Component({
     selector: 'link-carousel',
     template: `
-        @for(button of buttons; track button.link){
+        @for(button of buttons(); track button.imgSrc){
             <link-button [button]="button"></link-button>
         }
     `,
@@ -21,10 +21,6 @@ import { LinkButtonComponent } from "./link-button";
     ]
 })
 export class LinkCarouselComponent{
-
-    buttons = inject(LINK_BUTTONS, {optional: true}) ?? []
-
+    buttons = input.required<LinkButton[]>()
 }
 
-
-export const LINK_BUTTONS = new InjectionToken<LinkButton[]>('All the cool link buttons to show')

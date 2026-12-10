@@ -1,24 +1,10 @@
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
-@use '@angular/material' as mat;
+
 @import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Jersey+10&display=swap');
 
 
 html {
   height: 100%;
-  @include mat.theme(
-    (
-      color: (
-        primary: mat.$cyan-palette,
-        tertiary: mat.$orange-palette,
-      ),
-      typography: Roboto,
-      density: 0,
-    )
-  );
+ 
   
 }
 :root{
@@ -28,6 +14,7 @@ html {
   --theme-dark: #161616;
 }
 
+// default color transition
 * {
   transition: color 0.2s;
   transition: background-color 0.2s;
@@ -45,8 +32,6 @@ body {
   background-color: var(--theme-secondary);
   color: var(--theme-highlight);
 
-  font: var(--mat-sys-body-medium);
-
   // Reset the user agent margin.
   margin: 0;
   height: 100%;
@@ -54,8 +39,14 @@ body {
   font-family: "Jersey 10", "Comic Sans";
   font-size: 32px;
   line-height: 1;
-
 }
+@media screen and (max-width: 768px){
+    body{
+        font-size: 18px;
+    }
+    
+}
+
 /* You can add global styles to this file, and also import other style files */
 
 :link {

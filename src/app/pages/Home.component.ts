@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { Component, inject, InjectionToken } from "@angular/core";
 import { DancingLettersComponent } from "../components/dancing-letters/dancing-letters.component";
 import { SocialArrayComponent } from "../components/socials/social-array";
 import { Me } from "../util/friends";
@@ -8,6 +8,9 @@ import { LinkCarouselComponent } from "../components/link-buttons/link-carousel"
 import { ColorThemeService } from "../services/colortheme.service";
 import { PNGThemePalettePipe } from "../pipes/png-theme-palette.pipe";
 import { AsyncPipe } from "@angular/common";
+import { LinkButton } from "../util/util";
+import { CopyCarouselComponent } from "../components/link-buttons/copy-carousel";
+
 
 @Component({
     selector: 'home-page',
@@ -29,6 +32,9 @@ import { AsyncPipe } from "@angular/common";
         }
         #my-portrait{
             cursor: pointer;
+        }
+        h4{
+            margin: 0px;
         }
     `,
     template: `
@@ -53,13 +59,22 @@ import { AsyncPipe } from "@angular/common";
         <br>
 
         <h2 class="section-header">- <dancing-letters text="Button Collection"></dancing-letters> -</h2>
-        <link-carousel></link-carousel>
+        <link-carousel [buttons]="linkbuttons"></link-carousel>
+        <br>
+        <h4 class="section-header">- Click a button to copy it! -</h4>
+        <copy-carousel [buttons]="copybuttons"></copy-carousel>
         
     `,
-    imports: [DancingLettersComponent, RouterLink, CharacterFrameComponent, LinkCarouselComponent, PNGThemePalettePipe, AsyncPipe]
+    imports: [DancingLettersComponent, RouterLink, CharacterFrameComponent, LinkCarouselComponent, PNGThemePalettePipe, AsyncPipe, CopyCarouselComponent]
 })
 export class HomePage {
 
     mySocials = Me.socials
 
+    linkbuttons = inject(LINK_BUTTONS)
+    copybuttons = inject(MY_BUTTONS)
+
 }
+
+export const LINK_BUTTONS = new InjectionToken<LinkButton[]>('All the cool link buttons to show')
+export const MY_BUTTONS = new InjectionToken<LinkButton[]>('All the cool link buttons to show')

@@ -15,3 +15,11 @@ export const linkButtons = [
         title: "fungi.neocities"
     }
 ]
+
+export const myButtons = [
+    {
+        imgSrc: "/buttons/braq-button.png",
+        link: "/",
+        title: "braquen.neocities"
+    }
+]

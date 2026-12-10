@@ -4,8 +4,8 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { COLOR_THEMES } from './services/colortheme.service';
-import { LINK_BUTTONS } from './components/link-buttons/link-carousel';
-import { linkButtons } from './util/link-buttons';
+import { linkButtons, myButtons } from './util/link-buttons';
+import { LINK_BUTTONS, MY_BUTTONS } from './pages/Home.component';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -83,6 +83,10 @@ export const appConfig: ApplicationConfig = {
     {
       provide: LINK_BUTTONS,
       useValue: linkButtons
+    },
+    {
+      provide: MY_BUTTONS,
+      useValue: myButtons
     }
   ]
 };
