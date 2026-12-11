@@ -7,13 +7,18 @@ export const linkButtons = [
     {
         imgSrc: "https://polyducks.co.uk/assets/polyducks-88x31.gif",
         link: "https://polyducks.co.uk",
-        title: "Polyducks"
+        title: "polyducks.co"
     },
     {
         imgSrc: "https://fungi.neocities.org/fungi-site-badge.gif",
         link: "https://fungi.neocities.org",
         title: "fungi.neocities"
-    }
+    },
+    {
+        imgSrc: "https://polyducks.neocities.org/88x31/polyducks.neocities.88x31.gif",
+        link: "https://polyducks.neocities.org/",
+        title: "polyducks.neocities"
+    },
 ]
 
 export const myButtons = [

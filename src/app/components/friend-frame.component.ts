@@ -1,6 +1,7 @@
 import { Component, computed, HostBinding, input } from "@angular/core";
 import { BalatroFrameComponent } from "./balatro-frame/balatro-frame.component";
 import { Friend } from "../util/util";
+import { FramedPictureDirective } from "../directives/framed-picture.directive";
 
 
 @Component({
@@ -10,15 +11,15 @@ import { Friend } from "../util/util";
     @if(url){
         <a [href]='url ?? null' target="_blank">
             <balatro-frame>
-                <img draggable="false" [src]="portrait()">
-                <img draggable="false" shadow [src]="portrait()">
+                <img framed draggable="false" [src]="portrait()">
+                <img framed draggable="false" shadow [src]="portrait()">
             </balatro-frame>
         </a>
     }
     @else{
         <balatro-frame>
-            <img draggable="false" [src]="portrait()">
-            <img draggable="false" shadow [src]="portrait()">
+            <img framed draggable="false" [src]="portrait()">
+            <img framed draggable="false" shadow [src]="portrait()">
         </balatro-frame>
     }
     <h3 class='name'>{{friend().name}}</h3>
@@ -45,8 +46,6 @@ import { Friend } from "../util/util";
         -webkit-user-select: none;
         -ms-user-select: none;
 
-        border-style: solid;
-        border-image: url("/frame.png") fill 12 / 24px / 12px repeat;
         margin: 20px;
     }
     .name{
@@ -63,7 +62,7 @@ import { Friend } from "../util/util";
         content: '"';
     }
     `,
-    imports: [BalatroFrameComponent]
+    imports: [BalatroFrameComponent, FramedPictureDirective]
 })
 export class FriendFrameComponent{
     friend = input.required<Friend>()

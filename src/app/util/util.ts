@@ -4,6 +4,12 @@ export function pickRandom<T>(arr: T[], rng: () => number = Math.random): T{
     return arr[i]
 }
 
+export function worldWideURL(url: string){
+    if(url[0] == "/")
+        url = new URL(url, window.location.origin).href
+    return url;
+}
+
 export function insertSorted<T>(x: T, arr: T[], metric: (a: T, b:T) => number)
 {
     if(arr.length===0)

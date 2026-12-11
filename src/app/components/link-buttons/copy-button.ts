@@ -1,5 +1,5 @@
 import { Component, input } from "@angular/core";
-import { LinkButton } from "../../util/util";
+import { LinkButton, worldWideURL } from "../../util/util";
 
 
 @Component({
@@ -19,12 +19,12 @@ export class CopyButtonComponent{
     button = input.required<LinkButton>()
 
     copy(){
-        let src = this.button().imgSrc
-        if(src[0] == "/")
-            src = new URL(src, window.location.origin).href
+        const src = worldWideURL(this.button().imgSrc)
+        const link = worldWideURL(this.button().link)
+        const title = this.button().title
 
         navigator.clipboard.writeText(
-            `<a href="${this.button().link}" target="_blank" rel="noopener" title="${this.button().title}"><img src="${src}" alt="${this.button().title}" loading="lazy"></a>`
+            `<a href="${link}" target="_blank" rel="noopener" title="${title}"><img src="${src}" alt="${title}" loading="lazy"></a>`
         )
         
     }

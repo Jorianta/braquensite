@@ -114,7 +114,6 @@ export class PNGStreamTransform implements Transformer {
                 controller.enqueue(chunk)
                 return;
             }
-            console.log("Queuing chunk of type ", chunkCodeReadable(chunk.type))
             controller.enqueue(this.chunkProcessor(chunk))
         })
 
@@ -128,7 +127,6 @@ export class PNGStreamPaletteTransform extends PNGStreamTransform {
 
         super((chunk: PNGChunk) => {
             if(!(chunk instanceof PLTEChunk)) return chunk.toRaw();
-            console.log("Editing palette")
             chunk.palette = palette;
             return chunk.toRaw()
         })

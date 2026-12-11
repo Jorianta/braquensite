@@ -1,5 +1,6 @@
 import { Component, input } from "@angular/core";
 import { LinkButton } from "../../util/util";
+import { HoverExamineDirective } from "../../directives/hover-examine.directive";
 
 
 @Component({
@@ -10,11 +11,17 @@ import { LinkButton } from "../../util/util";
         </a>
     `,
     styles: `
+        :host{
+            perspective: 1000px;
+        }
         img{
             width: 88px;
             height: 31px;
         }
-    `
+    `,
+    hostDirectives: [
+       
+    ]
 })
 export class LinkButtonComponent{
     button = input.required<LinkButton>()
