@@ -15,7 +15,4 @@ import { GalleryService } from './services/gallery.service';
 })
 export class App {
   protected readonly title = signal('braquen');
-
-  rr = inject(GalleryService)
-
 }

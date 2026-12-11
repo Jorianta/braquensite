@@ -6,7 +6,7 @@ import { HoverExamineDirective } from "../../directives/hover-examine.directive"
 @Component({
     selector: 'link-button',
     template: `
-        <a [href]="button().link" target="_blank" rel="noopener">
+        <a hoverExamine [examineScale]="1.5" [href]="button().link" target="_blank" rel="noopener">
             <img  [src]="button().imgSrc">
         </a>
     `,
@@ -20,8 +20,9 @@ import { HoverExamineDirective } from "../../directives/hover-examine.directive"
         }
     `,
     hostDirectives: [
-       
-    ]
+       HoverExamineDirective
+    ],
+    imports: [HoverExamineDirective]
 })
 export class LinkButtonComponent{
     button = input.required<LinkButton>()

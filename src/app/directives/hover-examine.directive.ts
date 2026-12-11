@@ -1,9 +1,9 @@
-import { computed, Directive, ElementRef, HostListener, inject, signal } from "@angular/core"
+import { computed, Directive, ElementRef, HostListener, inject, input, signal } from "@angular/core"
 
 @Directive({
     selector: "[hoverExamine]",
     host: {
-        '[style.scale]': 'this.hover() ? 1.1 : 1',
+        '[style.scale]': 'this.hover() ? this.examineScale() : 1',
         '[style.transform]': 'transform()',
         '[style.z-index]': 'this.hover() ? 3 : "unset"'
     }
@@ -11,6 +11,8 @@ import { computed, Directive, ElementRef, HostListener, inject, signal } from "@
 export class HoverExamineDirective {
 
     private element = inject<ElementRef<HTMLDivElement>>(ElementRef).nativeElement
+
+    examineScale = input(2)
 
     hover = signal(false)
     private weight = signal<number>(0)

@@ -1,11 +1,12 @@
 import { Component, input } from "@angular/core";
 import { LinkButton, worldWideURL } from "../../util/util";
+import { HoverExamineDirective } from "../../directives/hover-examine.directive";
 
 
 @Component({
     selector: 'copy-button',
     template: `
-        <img [src]="button().imgSrc" [alt]="button().title" [title]="button().title" (click)="copy()">
+        <img hoverExamine [src]="button().imgSrc" [alt]="button().title" [title]="button().title" (click)="copy()">
     `,
     styles: `
         img{
@@ -13,7 +14,8 @@ import { LinkButton, worldWideURL } from "../../util/util";
             width: 88px;
             height: 31px;
         }
-    `
+    `,
+    imports: [HoverExamineDirective]
 })
 export class CopyButtonComponent{
     button = input.required<LinkButton>()
